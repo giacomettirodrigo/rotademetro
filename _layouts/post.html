@@ -8,8 +8,9 @@ layout: default
   <span class="breadcrumb-sep">›</span>
   {% if page.labels %}
     {% for label in page.labels %}
-      {% if label contains "Linha" %}
-      <a href="{{ label | slugify: 'latin' | prepend: '/' | append: '.html' | prepend: site.baseurl }}">{{ label }}</a>
+      {% assign _lp = site.data.linhas | where: "nome", label | first %}
+      {% if _lp %}
+      <a href="{{ _lp.slug | prepend: '/' | append: '.html' | prepend: site.baseurl }}">{{ label }}</a>
       <span class="breadcrumb-sep">›</span>
       {% break %}
       {% endif %}
@@ -38,8 +39,9 @@ layout: default
       {% if page.labels %}
         <span class="post-labels">
           {% for label in page.labels %}
-            {% if label contains "Linha" %}
-            <a href="{{ label | slugify: 'latin' | prepend: '/' | append: '.html' | prepend: site.baseurl }}" class="label-tag">{{ label }}</a>
+            {% assign _lp = site.data.linhas | where: "nome", label | first %}
+            {% if _lp %}
+            <a href="{{ _lp.slug | prepend: '/' | append: '.html' | prepend: site.baseurl }}" class="label-tag">{{ label }}</a>
             {% else %}
             <a href="{{ '/todos-os-posts.html' | prepend: site.baseurl }}" class="label-tag">{{ label }}</a>
             {% endif %}
