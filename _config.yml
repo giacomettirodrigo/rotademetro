@@ -3,7 +3,13 @@ description: "Roteiros de São Paulo saindo do metrô: museus, parques, gastrono
 url: "https://www.rotademetro.com.br"
 baseurl: ""
 
-author: "Rota de Metrô"
+author: "Rodrigo"
+
+# Autor exibido na caixa de autor dos posts e no schema (edite a bio à vontade)
+autor:
+  nome: "Rodrigo"
+  bio: "Paulistano, criado andando de metrô e trem pela cidade, e criador do Rota de Metrô. Cada roteiro parte de uma estação e mostra o caminho a pé, o que vale ver e quanto custa."
+
 lang: pt-BR
 timezone: America/Sao_Paulo
 
@@ -49,7 +55,7 @@ defaults:
       type: "posts"
     values:
       layout: "post"
-      author: "Rota de Metrô"
+      author: "Rodrigo"
   - scope:
       path: ""
       type: "pages"

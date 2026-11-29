@@ -1,65 +1,100 @@
 ---
 layout: default
-title: "Busca por Estação de Metrô em São Paulo"
-description: "Use a busca do site para encontrar conteúdos por estação de metrô em São Paulo e descobrir passeios, museus, gastronomia e atrações próximas."
+title: "Busca por estação: o que fazer perto de cada estação do metrô de SP"
+description: "Digite o nome de uma estação do metrô de São Paulo e veja os roteiros de museus, parques e passeios a pé a partir dela, linha por linha."
 permalink: /p/busca-por-estacao.html
 ---
-<style>
-  .busca-header { border-bottom: 1px solid #e9e9e9; padding-bottom: 1rem; margin-bottom: 1.5rem; }
-  .busca-intro { max-width: 70ch; color: #444; margin: 0.5rem 0 0; }
-  .busca-notice {
-    background: #f5f8fc;
-    border: 1px solid #d8e4f3;
-    border-radius: 12px;
-    padding: 1.25rem;
-    margin: 1.5rem 0;
-  }
-  .busca-notice h2 { margin: 0 0 0.5rem; font-size: 1.25rem; }
-  .busca-notice p { margin: 0.5rem 0; }
-  .busca-section { margin-top: 2rem; }
-  .busca-section h2 { font-size: 1.35rem; margin-bottom: 0.75rem; }
-  .busca-section ul { padding-left: 1.2rem; }
-  .busca-section li { margin-bottom: 0.45rem; }
-</style>
+{% comment %}
+  Índice gerado a partir de _data/linhas.yml + front matter `estacoes:` dos posts.
+  Nada aqui precisa ser editado à mão quando um post novo é publicado.
+{% endcomment %}
 
-<div class="busca-header">
-  <nav aria-label="Breadcrumb" style="font-size:0.92rem; margin-bottom:0.75rem;">
-    <a href="/" style="color:#0b66c3; text-decoration:none;">Início</a> &gt; Busca por Estação
+{% assign todas = "" | split: "" %}
+{% for l in site.data.linhas %}{% for e in l.estacoes %}{% unless todas contains e %}{% assign todas = todas | push: e %}{% endunless %}{% endfor %}{% endfor %}
+{% assign todas = todas | sort_natural %}
+{% assign com_roteiro = 0 %}
+{% for e in todas %}{% assign ep = site.posts | where_exp: "p", "p.estacoes contains e" %}{% if ep.size > 0 %}{% assign com_roteiro = com_roteiro | plus: 1 %}{% endif %}{% endfor %}
+
+<div class="page-content busca">
+  <nav class="breadcrumb" aria-label="Navegação">
+    <a href="{{ '/' | prepend: site.baseurl }}">Início</a>
+    <span class="breadcrumb-sep">›</span>
+    <span class="breadcrumb-current">Busca por estação</span>
   </nav>
-  <h1>Busca por estação de metrô</h1>
+
+  <h1>O que fazer perto de cada estação do metrô de SP</h1>
   <p class="busca-intro">
-    Use o campo de busca do site para encontrar conteúdos por estação de metrô, destino ou bairro em São Paulo.
+    São {{ todas.size }} estações nas Linhas 1 a 5 do metrô, e {{ com_roteiro }} delas já têm roteiro a pé no Rota de Metrô.
+    Digite o nome da estação (ou de um lugar) para filtrar a lista. Estações sem roteiro aparecem em cinza.
   </p>
+
+  <label for="busca-input" class="busca-label">Estação ou lugar</label>
+  <input id="busca-input" class="busca-input" type="search" placeholder="Ex.: Luz, Brigadeiro, Pinacoteca, zoológico…" autocomplete="off">
+  <p id="busca-vazio" class="busca-vazio" hidden>Nenhuma estação ou roteiro encontrado. Tente outro nome, ou veja <a href="{{ '/todos-os-posts.html' | prepend: site.baseurl }}">todos os roteiros</a>.</p>
+
+  <div class="busca-linhas">
+    {% for l in site.data.linhas %}
+    <a class="busca-linha" href="{{ l.slug | prepend: '/' | append: '.html' | prepend: site.baseurl }}" style="border-color:{{ l.cor }}">{{ l.nome }}</a>
+    {% endfor %}
+  </div>
+
+  <ul class="busca-lista" id="busca-lista">
+    {% for e in todas %}
+    {% assign ep = site.posts | where_exp: "p", "p.estacoes contains e" %}
+    {% capture termos %}{{ e }}{% for p in ep %} {{ p.title }}{% endfor %}{% endcapture %}
+    <li class="busca-item{% if ep.size == 0 %} busca-sem{% endif %}" data-busca="{{ termos | downcase | strip_newlines | escape }}">
+      <div class="busca-est">
+        <strong>{{ e }}</strong>
+        <span class="busca-dots">
+        {% for l in site.data.linhas %}{% if l.estacoes contains e %}<a href="{{ l.slug | prepend: '/' | append: '.html' | prepend: site.baseurl }}#{{ e | slugify: 'latin' }}" title="{{ l.nome }}" class="busca-dot" style="background:{{ l.cor }}"></a>{% endif %}{% endfor %}
+        </span>
+      </div>
+      {% if ep.size > 0 %}
+      <ul class="busca-posts">
+        {% for p in ep %}<li><a href="{{ p.url | prepend: site.baseurl }}">{{ p.title }}</a></li>{% endfor %}
+      </ul>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
 </div>
 
-<section class="busca-notice" aria-labelledby="usar-busca-site">
-  <h2 id="usar-busca-site">Como usar a busca</h2>
-  <p>
-    Digite o nome da estação — como <strong>Sé</strong>, <strong>Liberdade</strong>, <strong>Consolação</strong> ou <strong>Ana Rosa</strong> —
-    ou o nome do destino, como <strong>Feira da Liberdade</strong>, <strong>Parque Trianon</strong> ou <strong>Pateo do Collegio</strong>.
-  </p>
-</section>
+<style>
+.busca h1 { font-size: 1.6rem; color: var(--dark); margin: 8px 0 6px; }
+.busca-intro { font-family: Arial, sans-serif; color: var(--muted); max-width: 70ch; }
+.busca-label { display:block; font-family: Arial, sans-serif; font-size:.85rem; font-weight:700; margin:18px 0 6px; }
+.busca-input { width:100%; max-width:520px; padding:12px 14px; font-size:1rem; border:2px solid var(--border); border-radius:8px; }
+.busca-input:focus { outline:none; border-color: var(--accent); }
+.busca-vazio { font-family: Arial, sans-serif; color: var(--muted); }
+.busca-linhas { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 22px; }
+.busca-linha { font-family: Arial, sans-serif; font-size:.8rem; border-left:5px solid; padding:4px 10px; background:#f6f6f6; border-radius:4px; color: var(--dark); text-decoration:none; }
+.busca-lista { list-style:none; padding:0; margin:0; }
+.busca-item { padding:10px 0; border-bottom:1px solid var(--border); }
+.busca-est { display:flex; align-items:center; gap:10px; font-family: Arial, sans-serif; }
+.busca-sem .busca-est strong { color:#9a9a9a; font-weight:400; }
+.busca-dots { display:inline-flex; gap:4px; }
+.busca-dot { width:11px; height:11px; border-radius:50%; display:inline-block; }
+.busca-posts { margin:6px 0 0; padding-left:20px; }
+.busca-posts li { margin-bottom:3px; }
+</style>
 
-<section class="busca-section">
-  <h2>Exemplos de pesquisa</h2>
-  <ul>
-    <li>Estação Sé</li>
-    <li>Estação Liberdade</li>
-    <li>Estação Consolação</li>
-    <li>Estação Trianon-MASP</li>
-    <li>Estação Ana Rosa</li>
-    <li>Feira da Liberdade</li>
-    <li>Parque Trianon</li>
-  </ul>
-</section>
-
-<section class="busca-section">
-  <h2>Conteúdos populares</h2>
-  <ul>
-    <li><a href="/2012/03/metro-liberdade-feira-da-liberdade.html">Metrô Liberdade e Feira da Liberdade</a></li>
-    <li><a href="/2012/03/happy-hour-no-metro-ana-rosa-bar-veloso.html">Metrô Ana Rosa e Bar Veloso</a></li>
-    <li><a href="/2012/03/metro-sao-bento-india-centro-cultural.html">Metrô São Bento e Centro Cultural da Índia</a></li>
-    <li><a href="/2012/03/metro-trianon-masp-parque-trianon.html">Metrô Trianon-MASP e Parque Trianon</a></li>
-    <li><a href="/2012/02/metro-se-caixa-cultural.html">Metrô Sé e Caixa Cultural</a></li>
-  </ul>
-</section>
+<script>
+(function () {
+  var input = document.getElementById('busca-input');
+  var itens = document.querySelectorAll('#busca-lista .busca-item');
+  var vazio = document.getElementById('busca-vazio');
+  function norm(s) { return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  var dados = Array.prototype.map.call(itens, function (li) { return norm(li.getAttribute('data-busca')); });
+  function filtrar() {
+    var q = norm(input.value.trim()), n = 0;
+    itens.forEach(function (li, i) {
+      var ok = !q || dados[i].indexOf(q) !== -1;
+      li.hidden = !ok; if (ok) n++;
+    });
+    vazio.hidden = n !== 0;
+  }
+  input.addEventListener('input', filtrar);
+  var q = new URLSearchParams(location.search).get('q');
+  if (q) { input.value = q; filtrar(); }
+})();
+</script>

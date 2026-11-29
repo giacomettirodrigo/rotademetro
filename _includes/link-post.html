@@ -1,0 +1,8 @@
+{%- comment -%}
+  Link para um post pelo slug. Se o post ainda não foi publicado (data futura,
+  agendado pelo cron), mostra só o texto, sem link quebrado. Quando o post entra
+  no ar, o próximo build passa a gerar o link automaticamente.
+  Uso: {% capture _t %}<strong>Texto</strong>{% endcapture %}{% include link-post.html slug="slug-do-post" texto=_t %}
+{%- endcomment -%}
+{%- assign _alvo = site.posts | where: "slug", include.slug | first -%}
+{%- if _alvo -%}<a href="{{ _alvo.url | prepend: site.baseurl }}" style="color: #0056b3; text-decoration: none;">{{ include.texto }}</a>{%- else -%}{{ include.texto }}{%- endif -%}

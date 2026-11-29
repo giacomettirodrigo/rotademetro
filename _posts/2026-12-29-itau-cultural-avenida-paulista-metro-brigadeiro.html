@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Itaú Cultural: a programação gratuita mais consistente da Paulista"
-date: 2026-09-05 09:11:00 +0000
+date: 2026-12-29 06:00:00 -0300
 description: "Exposições, cinema, dança e uma biblioteca de referência em artes — tudo de graça no Itaú Cultural, a 5 min do Metrô Brigadeiro. Veja o guia de visita."
 labels:
   - "Cultura"
@@ -10,6 +10,8 @@ labels:
   - "Linha 2 Verde"
   - "Turismo"
 image: "https://commons.wikimedia.org/wiki/Special:FilePath/Ita%C3%BA%20Cultural%2C%20Avenida%20Paulista%2C%20Brazil.jpg?width=800"
+estacoes:
+  - "Brigadeiro"
 ---
 
 <div class="MsoNormal" style="color: #333333; font-family: Arial, sans-serif; line-height: 1.6;">
@@ -88,8 +90,8 @@ image: "https://commons.wikimedia.org/wiki/Special:FilePath/Ita%C3%BA%20Cultural
 <div style="background-color: #f4f4f4; border-radius: 8px; margin-top: 40px; padding: 20px;">
   <h4 style="margin-top: 0px;">Veja também na Paulista:</h4>
   <ul style="list-style-type: none; padding-left: 0px;">
-    <li><a href="/2026/09/casa-das-rosas-metro-brigadeiro.html" style="color: #0056b3; text-decoration: none;"><strong>Casa das Rosas — Metrô Brigadeiro</strong></a> — A poesia a poucos metros dali.</li>
-    <li><a href="/2026/09/instituto-moreira-salles-ims-paulista-metro-consolacao.html" style="color: #0056b3; text-decoration: none;"><strong>IMS Paulista — Metrô Consolação</strong></a></li>
+    <li>{% capture _t %}<strong>Casa das Rosas — Metrô Brigadeiro</strong>{% endcapture %}{% include link-post.html slug="casa-das-rosas-metro-brigadeiro" texto=_t %} — A poesia a poucos metros dali.</li>
+    <li>{% capture _t %}<strong>IMS Paulista — Metrô Consolação</strong>{% endcapture %}{% include link-post.html slug="instituto-moreira-salles-ims-paulista-metro-consolacao" texto=_t %}</li>
     <li><a href="/linha-2-verde.html" style="color: #0056b3; text-decoration: none;"><strong>Todos os roteiros da Linha 2 Verde</strong></a></li>
   </ul>
 </div>

@@ -849,3 +849,13 @@ body.header-sticky-active { padding-top: 68px; }
   .header-search input { width: 120px; }
   .site-nav a { font-size: 0.78rem; }
 }
+
+/* ── Autor e data de atualização ───────────────────────── */
+.post-author a { color: inherit; font-weight: 700; text-decoration: none; }
+.post-meta-sep { margin: 0 6px; color: var(--muted); }
+.post-updated { color: var(--muted); }
+.author-box { margin: 36px 0 24px; padding: 18px 20px; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; background: #fafafa; font-family: Arial, sans-serif; }
+.author-box-name { margin: 0 0 6px; font-weight: 700; color: var(--dark); }
+.author-box-name a { color: inherit; }
+.author-box-bio { margin: 0 0 8px; font-size: .92rem; color: #444; line-height: 1.5; }
+.author-box-note { margin: 0; font-size: .82rem; color: var(--muted); }

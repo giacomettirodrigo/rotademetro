@@ -2,7 +2,9 @@
 layout: default
 ---
 
+{% assign linha = site.data.linhas | where: "nome", page.line | first %}
 {% assign line_posts = site.posts | where_exp: "p", "p.labels contains page.line" %}
+{% assign line_color = page.color | default: linha.cor %}
 
 <div class="home">
 
@@ -13,7 +15,7 @@ layout: default
   </nav>
 
   <h1 class="home-h1">
-    <span class="line-dot" style="background:{{ page.color }}; display:inline-block; width:16px; height:16px; border-radius:50%; margin-right:8px;"></span>
+    <span class="line-dot" style="background:{{ line_color }}; display:inline-block; width:16px; height:16px; border-radius:50%; margin-right:8px;"></span>
     {{ page.title }}
   </h1>
 
@@ -21,10 +23,58 @@ layout: default
     {{ content }}
   </div>
 
+  {% if linha %}
+  {% assign covered = 0 %}
+  {% for est in linha.estacoes %}
+    {% assign ep = site.posts | where_exp: "p", "p.estacoes contains est" %}
+    {% if ep.size > 0 %}{% assign covered = covered | plus: 1 %}{% endif %}
+  {% endfor %}
+
   <section class="home-section">
-    <h2 class="section-title">Roteiros da {{ page.line }} ({{ line_posts.size }})</h2>
+    <h2 class="section-title">Estação por estação</h2>
+    <p class="linemap-intro">
+      As {{ linha.estacoes.size }} estações da {{ page.line }} na ordem do trajeto. {{ covered }} delas já têm roteiro no site; as demais aparecem em cinza.
+      Procurando outra linha? Veja a <a href="{{ '/p/busca-por-estacao.html' | prepend: site.baseurl }}">busca por estação</a>.
+    </p>
+    <ol class="linemap" style="--line-color: {{ line_color }};">
+      {% for est in linha.estacoes %}
+      {% assign ep = site.posts | where_exp: "p", "p.estacoes contains est" %}
+      <li class="linemap-stop{% if ep.size == 0 %} linemap-empty{% endif %}" id="{{ est | slugify: 'latin' }}">
+        <span class="linemap-name">{{ est }}</span>
+        {% assign other_lines = "" %}
+        {% for l in site.data.linhas %}
+          {% if l.nome != linha.nome and l.estacoes contains est %}
+            {% capture other_lines %}{{ other_lines }}<a class="linemap-transfer" href="{{ l.slug | prepend: '/' | append: '.html' | prepend: site.baseurl }}#{{ est | slugify: 'latin' }}" style="border-color:{{ l.cor }}">{{ l.nome }}</a>{% endcapture %}
+          {% endif %}
+        {% endfor %}
+        {% if other_lines != "" %}<span class="linemap-transfers">Integração: {{ other_lines }}</span>{% endif %}
+        {% if ep.size > 0 %}
+        <ul class="linemap-posts">
+          {% for post in ep %}
+          <li><a href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a></li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+
+  {% assign outros = "" | split: "" %}
+  {% for post in line_posts %}
+    {% assign tem = false %}
+    {% if linha and post.estacoes %}
+      {% for e in post.estacoes %}{% if linha.estacoes contains e %}{% assign tem = true %}{% endif %}{% endfor %}
+    {% endif %}
+    {% unless tem %}{% assign outros = outros | push: post %}{% endunless %}
+  {% endfor %}
+
+  {% if outros.size > 0 %}
+  <section class="home-section">
+    <h2 class="section-title">Roteiros que passam por várias estações</h2>
     <div class="post-list">
-      {% for post in line_posts %}
+      {% for post in outros %}
       <article class="post-card">
         {% if post.image %}
         <a href="{{ post.url | prepend: site.baseurl }}" class="post-card-image-link">
@@ -42,5 +92,21 @@ layout: default
       {% endfor %}
     </div>
   </section>
+  {% endif %}
 
 </div>
+
+<style>
+.linemap-intro { font-family: Arial, sans-serif; font-size: .92rem; color: var(--muted); margin: 0 0 18px; }
+.linemap { list-style: none; margin: 0; padding: 0 0 0 6px; }
+.linemap-stop { position: relative; padding: 0 0 18px 30px; border-left: 5px solid var(--line-color); margin-left: 6px; }
+.linemap-stop:last-child { border-left-color: transparent; }
+.linemap-stop::before { content: ""; position: absolute; left: -11px; top: 1px; width: 13px; height: 13px; border-radius: 50%; background: #fff; border: 4px solid var(--line-color); }
+.linemap-name { font-family: Arial, sans-serif; font-weight: 700; color: var(--dark); font-size: 1rem; }
+.linemap-empty .linemap-name { color: #9a9a9a; font-weight: 400; }
+.linemap-transfers { display: block; font-family: Arial, sans-serif; font-size: .75rem; color: var(--muted); margin-top: 3px; }
+.linemap-transfer { display: inline-block; border-left: 4px solid; padding: 0 6px; margin: 0 4px 0 2px; color: var(--muted); text-decoration: none; }
+.linemap-transfer:hover { color: var(--accent); }
+.linemap-posts { margin: 6px 0 0; padding-left: 18px; }
+.linemap-posts li { margin-bottom: 4px; font-size: .95rem; }
+</style>
