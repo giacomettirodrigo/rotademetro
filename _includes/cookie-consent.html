@@ -57,6 +57,18 @@
 <!-- ============================================================
      Cookie Banner
      ============================================================ -->
+{% if page.lang == 'en' %}
+<div id="cookie-banner" style="display:none;" role="dialog" aria-live="polite" aria-label="Cookie notice">
+  <p>
+    We use cookies and similar technologies, including Google Analytics and Google AdSense, to analyse traffic, personalise content and show relevant ads. By accepting, you agree to our
+    <a href="/en/privacy.html">Privacy Policy</a>.
+  </p>
+  <div class="cookie-buttons">
+    <button class="btn-cookie-accept" id="cookie-accept">Accept cookies</button>
+    <button class="btn-cookie-decline" id="cookie-decline">Decline</button>
+  </div>
+</div>
+{% else %}
 <div id="cookie-banner" style="display:none;" role="dialog" aria-live="polite" aria-label="Aviso de cookies">
   <p>
     Usamos cookies e tecnologias semelhantes — incluindo Google Analytics e Google AdSense — para analisar o tráfego, personalizar conteúdo e exibir anúncios relevantes. Ao aceitar, você concorda com nossa
@@ -67,6 +79,7 @@
     <button class="btn-cookie-decline" id="cookie-decline">Recusar</button>
   </div>
 </div>
+{% endif %}
 
 <script>
   (function() {

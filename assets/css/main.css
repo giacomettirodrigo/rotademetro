@@ -859,3 +859,11 @@ body.header-sticky-active { padding-top: 68px; }
 .author-box-name a { color: inherit; }
 .author-box-bio { margin: 0 0 8px; font-size: .92rem; color: #444; line-height: 1.5; }
 .author-box-note { margin: 0; font-size: .82rem; color: var(--muted); }
+
+/* --- Versão em inglês: botão PT ⇄ EN e selos de linha --- */
+.lang-switch { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 6px 14px; border: 1px solid var(--border); border-radius: 18px; background: #fff; font-family: Arial, sans-serif; font-size: .85rem; font-weight: 600; color: var(--dark); }
+.lang-switch:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.lang-switch-code { display: inline-block; padding: 1px 6px; border-radius: 4px; background: var(--dark); color: #fff; font-size: .7rem; letter-spacing: .05em; }
+.label-tag-line { border-radius: 4px; background: #F4F5F7; color: var(--dark); }
+.en-callout { margin: 1.4em 0; padding: 14px 18px; border-left: 4px solid var(--accent); background: #FFF7F2; border-radius: 6px; }
+.en-callout p:last-child { margin-bottom: 0; }

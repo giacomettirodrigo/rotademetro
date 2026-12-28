@@ -4,6 +4,7 @@ layout: default
 
 {% assign lines  = "Linha 1 Azul|Linha 2 Verde|Linha 3 Vermelha|Linha 4 Amarela|Linha 5 Lilás" | split: "|" %}
 {% assign colors = "#1D70B8|#007A3D|#CC1020|#FFB800|#9B59B6" | split: "|" %}
+{% assign pt_posts = site.posts | where_exp: "p", "p.lang != 'en'" %}
 
 <div class="home">
 
@@ -11,7 +12,7 @@ layout: default
   <h1 class="home-h1">Guia de passeios e atrações por estação do metrô de São Paulo</h1>
 
   <div class="page-content home-intro" style="margin-bottom: 24px;">
-    <p>O <strong>Rota de Metrô</strong> mostra o que fazer em São Paulo saindo de cada estação de metrô e trem: museus, parques, mercados, bairros e eventos, com o caminho a pé desde a estação, horários, dias gratuitos e dicas para quem não quer depender de carro. Já são {{ site.posts | size }} roteiros, organizados por linha e por estação.</p>
+    <p>O <strong>Rota de Metrô</strong> mostra o que fazer em São Paulo saindo de cada estação de metrô e trem: museus, parques, mercados, bairros e eventos, com o caminho a pé desde a estação, horários, dias gratuitos e dicas para quem não quer depender de carro. Já são {{ pt_posts | size }} roteiros, organizados por linha e por estação.</p>
     <p>Comece pela <a href="{{ '/p/busca-por-estacao.html' | prepend: site.baseurl }}">busca por estação</a>, escolha uma das linhas abaixo ou veja <a href="{{ '/todos-os-posts.html' | prepend: site.baseurl }}">todos os roteiros</a>. As informações são checadas em fontes oficiais e revisadas periodicamente; saiba <a href="{{ '/p/como-fazemos.html' | prepend: site.baseurl }}">como fazemos o site</a>.</p>
   </div>
 
@@ -19,7 +20,7 @@ layout: default
   <section class="home-section">
     <h2 class="section-title">Últimas postagens</h2>
     <div class="post-list">
-      {% for post in site.posts limit:6 %}
+      {% for post in pt_posts limit:6 %}
       <article class="post-card">
         {% if post.image %}
         <a href="{{ post.url | prepend: site.baseurl }}" class="post-card-image-link">

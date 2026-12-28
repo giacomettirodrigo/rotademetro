@@ -10,16 +10,53 @@
 <!-- Canonical — critical for SEO authority preservation -->
 <link rel="canonical" href="{{ page.url | prepend: site.url }}">
 
+{%- comment -%}
+  Versões PT ⇄ EN (hreflang). Só aparece quando as duas versões já estão publicadas:
+  posts EN apontam para o post PT pelo campo "ref" (slug do post PT); páginas usam alt_en/alt_pt.
+{%- endcomment -%}
+{%- assign _en_total = site.posts | where: "lang", "en" | size -%}
+{%- assign _hl_pt = "" -%}{%- assign _hl_en = "" -%}
+{%- if page.lang == 'en' -%}
+  {%- if page.ref -%}
+    {%- assign _par = site.posts | where: "slug", page.ref | first -%}
+    {%- if _par -%}{%- assign _hl_pt = _par.url -%}{%- assign _hl_en = page.url -%}{%- endif -%}
+  {%- elsif page.alt_pt -%}
+    {%- assign _hl_pt = page.alt_pt -%}{%- assign _hl_en = page.url -%}
+  {%- elsif page.en_hub and _en_total > 0 -%}
+    {%- assign _hl_pt = "/" -%}{%- assign _hl_en = page.url -%}
+  {%- endif -%}
+{%- else -%}
+  {%- if page.layout == 'post' -%}
+    {%- assign _par = site.posts | where: "ref", page.slug | first -%}
+    {%- if _par -%}{%- assign _hl_en = _par.url -%}{%- assign _hl_pt = page.url -%}{%- endif -%}
+  {%- elsif page.alt_en -%}
+    {%- assign _hl_en = page.alt_en -%}{%- assign _hl_pt = page.url -%}
+  {%- elsif page.url == "/" and _en_total > 0 -%}
+    {%- assign _hl_en = "/en/" -%}{%- assign _hl_pt = "/" -%}
+  {%- endif -%}
+{%- endif -%}
+{%- if _hl_pt != "" and _hl_en != "" %}
+<link rel="alternate" hreflang="pt-BR" href="{{ _hl_pt | prepend: site.url }}">
+<link rel="alternate" hreflang="en" href="{{ _hl_en | prepend: site.url }}">
+<link rel="alternate" hreflang="x-default" href="{{ _hl_pt | prepend: site.url }}">
+{%- endif %}
+
+{%- assign _noindex = page.noindex -%}
+{%- if page.en_hub and _en_total == 0 -%}{%- assign _noindex = true -%}{%- endif -%}
+{%- if _noindex %}
+<meta name="robots" content="noindex, follow">
+{%- endif %}
+
 <!-- RSS feed autodiscovery (jekyll-feed) -->
 {% feed_meta %}
 
 <!-- Open Graph -->
-<meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+<meta property="og:type" content="{% if page.layout == 'post' or page.layout == 'post_en' %}article{% else %}website{% endif %}">
 <meta property="og:title" content="{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}">
 <meta property="og:description" content="{% if page.description %}{{ page.description }}{% elsif page.excerpt %}{{ page.excerpt | strip_html | truncate: 160 }}{% else %}{{ site.description }}{% endif %}">
 <meta property="og:url" content="{{ page.url | prepend: site.url }}">
 <meta property="og:site_name" content="{{ site.title }}">
-<meta property="og:locale" content="pt_BR">
+<meta property="og:locale" content="{% if page.lang == 'en' %}en_US{% else %}pt_BR{% endif %}">
 {% if page.image %}
 <meta property="og:image" content="{{ page.image }}">
 <meta property="og:image:width" content="1200">
@@ -29,7 +66,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 {% endif %}
-{% if page.layout == 'post' %}
+{% if page.layout == 'post' or page.layout == 'post_en' %}
 <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
 <meta property="article:author" content="{{ site.author }}">
 {% for label in page.labels %}{% if label contains "Linha" %}<meta property="article:section" content="{{ label }}">{% break %}{% endif %}{% endfor %}

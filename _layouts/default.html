@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="{% if page.lang == 'en' %}en{% else %}pt-BR{% endif %}">
 <head>
   {% include head.html %}
 </head>
@@ -29,7 +29,7 @@
     "name": "{{ site.title }}",
     "url": "{{ site.url }}",
     "description": "{{ site.description }}",
-    "inLanguage": "pt-BR",
+    "inLanguage": "{% if page.lang == 'en' %}en{% else %}pt-BR{% endif %}",
     "potentialAction": {
       "@type": "SearchAction",
       "target": "https://www.google.com/search?q=site:www.rotademetro.com.br+{search_term_string}",

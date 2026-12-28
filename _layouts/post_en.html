@@ -1,0 +1,154 @@
+---
+layout: default
+---
+{%- comment -%}
+  Layout dos posts em inglês (_posts/en/). Campos usados no front matter:
+  lang: en · locale: en_US · permalink: /en/AAAA/MM/slug.html · ref: slug-do-post-em-portugues
+  lines: ["Line 2-Green"] · stations: ["Trianon-MASP"] · image · description
+{%- endcomment -%}
+
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="{{ '/en/' | prepend: site.baseurl }}">Home</a>
+  <span class="breadcrumb-sep">›</span>
+  <span class="breadcrumb-current">{{ page.title | truncate: 60 }}</span>
+</nav>
+
+<article class="post" itemscope itemtype="https://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title" itemprop="name headline">{{ page.title }}</h1>
+    <div class="post-meta">
+      <span class="post-author">By <a href="{{ '/en/about.html' | prepend: site.baseurl }}" rel="author">{{ site.autor.nome }}</a></span>
+      <span class="post-meta-sep">·</span>
+      <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: "%B %-d, %Y" }}</time>
+      {% if page.last_modified_at %}
+      {% assign _pub = page.date | date: "%Y%m%d" %}{% assign _mod = page.last_modified_at | date: "%Y%m%d" %}
+      {% if _mod > _pub %}
+      <span class="post-meta-sep">·</span>
+      <span class="post-updated">Updated <time datetime="{{ page.last_modified_at | date_to_xmlschema }}" itemprop="dateModified">{{ page.last_modified_at | date: "%B %-d, %Y" }}</time></span>
+      {% endif %}
+      {% endif %}
+      {% if page.lines %}
+        <span class="post-labels">
+          {% for l in page.lines %}
+            {% assign _lc = site.data.lines_en | where: "name", l | first %}
+            <span class="label-tag label-tag-line" style="border-left:4px solid {{ _lc.color | default: '#888' }};">{{ l }}</span>
+          {% endfor %}
+        </span>
+      {% endif %}
+    </div>
+    {% include lang-switch.html %}
+  </header>
+
+  {% if page.image %}
+  <div class="post-hero">
+    <img src="{{ page.image }}" alt="{{ page.image_alt | default: page.title }}" itemprop="image" loading="eager">
+  </div>
+  {% endif %}
+
+  <div class="post-content" itemprop="articleBody">
+    {{ content }}
+  </div>
+
+  <aside class="author-box" aria-label="About the author">
+    <div class="author-box-body">
+      <p class="author-box-name">Written by <a href="{{ '/en/about.html' | prepend: site.baseurl }}" rel="author">{{ site.autor.nome }}</a></p>
+      <p class="author-box-bio">{{ site.autor.bio_en }}</p>
+      <p class="author-box-note">Opening hours, prices and lines change: always check official channels before you go. Spotted something out of date? Email <a href="mailto:editor@rotademetro.com.br">editor@rotademetro.com.br</a>. <a href="{{ '/en/how-we-work.html' | prepend: site.baseurl }}">How we check our information</a>.</p>
+    </div>
+  </aside>
+
+  <div class="share-section">
+    <span class="share-label">Share</span>
+    <div class="share-buttons">
+      <a class="share-btn share-whatsapp" href="https://wa.me/?text={{ page.title | url_encode }}%20{{ page.url | prepend: site.url | url_encode }}" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp">WhatsApp</a>
+      <a class="share-btn share-twitter" href="https://twitter.com/intent/tweet?text={{ page.title | url_encode }}&url={{ page.url | prepend: site.url | url_encode }}" target="_blank" rel="noopener noreferrer" aria-label="Share on X">X</a>
+      <a class="share-btn share-facebook" href="https://www.facebook.com/sharer/sharer.php?u={{ page.url | prepend: site.url | url_encode }}" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook">Facebook</a>
+      <button class="share-btn share-copy" id="share-copy-btn" aria-label="Copy link"><span id="copy-label">Copy link</span></button>
+    </div>
+  </div>
+
+  <script>
+  (function() {
+    var b = document.getElementById('share-copy-btn');
+    if (b) b.addEventListener('click', function() {
+      navigator.clipboard.writeText(window.location.href).then(function() {
+        var l = document.getElementById('copy-label');
+        l.textContent = 'Copied!';
+        setTimeout(function(){ l.textContent = 'Copy link'; }, 2000);
+      });
+    });
+    document.querySelectorAll('.post-content table').forEach(function(t) {
+      if (!t.parentElement.classList.contains('table-wrap')) {
+        var w = document.createElement('div');
+        w.className = 'table-wrap';
+        t.parentNode.insertBefore(w, t);
+        w.appendChild(t);
+      }
+    });
+  })();
+  </script>
+
+  {% assign en_others = site.posts | where: "lang", "en" | where_exp: "p", "p.url != page.url" %}
+  {% assign same_line = "" | split: "" %}
+  {% if page.lines %}
+    {% for p in en_others %}
+      {% for l in page.lines %}
+        {% if p.lines contains l %}{% unless same_line contains p %}{% assign same_line = same_line | push: p %}{% endunless %}{% endif %}
+      {% endfor %}
+    {% endfor %}
+  {% endif %}
+  {% if same_line.size > 0 %}
+  <aside class="related-posts">
+    <h3 class="related-title">More on <strong>{{ page.lines | join: " / " }}</strong></h3>
+    <ul class="related-list">
+      {% for rpost in same_line limit:4 %}
+      <li><a href="{{ rpost.url | prepend: site.baseurl }}">{{ rpost.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </aside>
+  {% endif %}
+  {% if en_others.size > 0 %}
+  <aside class="related-posts">
+    <h3 class="related-title">Latest São Paulo guides</h3>
+    <ul class="related-list">
+      {% for rpost in en_others limit:4 %}
+      <li><a href="{{ rpost.url | prepend: site.baseurl }}">{{ rpost.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </aside>
+  {% endif %}
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "inLanguage": "en",
+    "headline": {{ page.title | jsonify }},
+    "description": {{ page.description | default: page.excerpt | strip_html | truncate: 160 | jsonify }},
+    "url": "{{ page.url | prepend: site.url }}",
+    "datePublished": "{{ page.date | date_to_xmlschema }}",
+    "dateModified": "{{ page.last_modified_at | default: page.date | date_to_xmlschema }}",
+    {% if page.image %}"image": "{{ page.image }}",{% endif %}
+    "author": {
+      "@type": "Person",
+      "name": {{ site.autor.nome | jsonify }},
+      "url": "{{ site.url }}/en/about.html"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "{{ site.title }}",
+      "url": "{{ site.url }}",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "{{ '/assets/images/logo.png' | prepend: site.url }}"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "{{ page.url | prepend: site.url }}"
+    }
+  }
+  </script>
+
+</article>

@@ -1,0 +1,17 @@
+{%- comment -%}
+  Botão PT ⇄ EN no topo dos posts. Só aparece quando a outra versão já está publicada
+  (posts agendados não existem em site.posts até a data deles).
+  Post EN aponta para o PT pelo campo "ref" (slug do post PT).
+{%- endcomment -%}
+{%- assign _alt = nil -%}
+{%- if page.lang == 'en' -%}
+  {%- if page.ref -%}{%- assign _alt = site.posts | where: "slug", page.ref | first -%}{%- endif -%}
+  {%- if _alt %}
+    <a class="lang-switch" href="{{ _alt.url | prepend: site.baseurl }}" hreflang="pt-BR" lang="pt-BR"><span class="lang-switch-code">PT</span> Ler em português</a>
+  {%- endif -%}
+{%- else -%}
+  {%- assign _alt = site.posts | where: "ref", page.slug | first -%}
+  {%- if _alt %}
+    <a class="lang-switch" href="{{ _alt.url | prepend: site.baseurl }}" hreflang="en" lang="en"><span class="lang-switch-code">EN</span> Read in English</a>
+  {%- endif -%}
+{%- endif -%}

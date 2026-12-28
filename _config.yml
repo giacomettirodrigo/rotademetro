@@ -9,6 +9,10 @@ author: "Rodrigo"
 autor:
   nome: "Rodrigo"
   bio: "Paulistano, criado andando de metrô e trem pela cidade, e criador do Rota de Metrô. Cada roteiro parte de uma estação e mostra o caminho a pé, o que vale ver e quanto custa."
+  bio_en: "Born and raised in São Paulo, riding the metro and trains all over the city, and the creator of Rota de Metrô. Every guide starts at a station and shows the walk, what is worth seeing and what it costs."
+
+# Versão em inglês: posts em _posts/en/ com "lang: en", "layout: post_en" e "ref:" (slug do post em português).
+# O botão PT ⇄ EN e as tags hreflang só aparecem quando os dois posts já estão publicados.
 
 lang: pt-BR
 timezone: America/Sao_Paulo

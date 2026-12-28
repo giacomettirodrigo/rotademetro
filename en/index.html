@@ -1,0 +1,50 @@
+---
+layout: default
+lang: en
+locale: en_US
+en_hub: true
+title: "São Paulo by Metro: Station-by-Station Guides in English"
+description: "What to see in São Paulo by metro and train: museums, parks, markets and neighbourhoods, with the walk from the station, opening days and tips for visitors."
+permalink: /en/
+---
+{% assign en_posts = site.posts | where: "lang", "en" %}
+
+<div class="home">
+
+  <h1 class="home-h1">São Paulo by metro: station-by-station guides</h1>
+
+  <div class="page-content home-intro" style="margin-bottom: 24px;">
+    <p><strong>Rota de Metrô</strong> has been showing people what to do in São Paulo from each metro and train station since 2012. Every guide starts at a station and covers the walk from the exit, what is worth seeing, opening days, free days and the practical details a visitor needs. These English guides are adapted from our Portuguese originals for people visiting the city.</p>
+    <p>New to the system? Start with our {% capture _t %}<strong>São Paulo metro guide for tourists</strong>{% endcapture %}{% include link-post.html slug="sao-paulo-metro-guide-for-tourists" texto=_t %}: tickets, contactless payment, the airport train and the lines that matter for sightseeing. Read <a href="{{ '/en/how-we-work.html' | prepend: site.baseurl }}">how we check our information</a>.</p>
+  </div>
+
+  <section class="home-section">
+    <h2 class="section-title">Latest guides</h2>
+    {% if en_posts.size > 0 %}
+    <div class="post-list">
+      {% for post in en_posts %}
+      <article class="post-card">
+        {% if post.image %}
+        <a href="{{ post.url | prepend: site.baseurl }}" class="post-card-image-link">
+          <img src="{{ post.image }}" alt="{{ post.title }}" loading="lazy">
+        </a>
+        {% endif %}
+        <div class="post-card-body">
+          {% if post.lines %}<div class="post-card-tags">{% for l in post.lines %}{% assign _lc = site.data.lines_en | where: "name", l | first %}<span class="card-line-tag" style="background:{{ _lc.color | default: '#888' }};">{{ l }}</span>{% endfor %}</div>{% endif %}
+          <h3 class="post-card-title">
+            <a href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a>
+          </h3>
+          <p class="post-card-excerpt">{{ post.description | default: post.excerpt | strip_html | truncate: 160 }}</p>
+          <a href="{{ post.url | prepend: site.baseurl }}" class="read-more">Read more »</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="page-content">
+      <p>The first English guides are on their way. In the meantime, all our guides are available in Portuguese on the <a href="{{ '/' | prepend: site.baseurl }}" hreflang="pt-BR">main site</a>.</p>
+    </div>
+    {% endif %}
+  </section>
+
+</div>

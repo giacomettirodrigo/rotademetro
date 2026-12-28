@@ -1,37 +1,51 @@
+{%- assign _is_en = false -%}{%- if page.lang == 'en' -%}{%- assign _is_en = true -%}{%- endif -%}
+{%- assign _en_count = site.posts | where: "lang", "en" | size -%}
+{%- if _is_en -%}{%- assign _home = '/en/' -%}{%- else -%}{%- assign _home = '/' -%}{%- endif -%}
 <header class="site-header" id="site-header">
 
   <!-- ── Main bar ───────────────────────────────── -->
   <div class="header-inner">
-    <a class="site-logo" href="{{ '/' | prepend: site.baseurl }}">
+    <a class="site-logo" href="{{ _home | prepend: site.baseurl }}">
       <img src="{{ '/assets/images/logo.png' | prepend: site.baseurl }}" alt="{{ site.title }}" width="44" height="44">
     </a>
     <div class="site-branding">
-      <a class="site-title" href="{{ '/' | prepend: site.baseurl }}">{{ site.title }}</a>
+      <a class="site-title" href="{{ _home | prepend: site.baseurl }}">{{ site.title }}</a>
     </div>
 
+    {% unless _is_en %}
     <!-- Desktop search -->
     <div class="header-search site-search" id="desktop-search">
       <span style="color:rgba(255,255,255,0.5); font-size:1rem; line-height:1;">&#128269;</span>
       <input type="text" class="search-input" placeholder="Buscar estação ou ponto..." autocomplete="off" aria-label="Buscar no site" aria-expanded="false" aria-haspopup="listbox">
       <div class="search-results" role="listbox" aria-label="Resultados da busca"></div>
     </div>
+    {% endunless %}
 
     <!-- Desktop nav -->
     <nav class="site-nav">
+      {% if _is_en %}
+      <a href="{{ '/en/' | prepend: site.baseurl }}">Home</a>
+      <a href="{{ '/en/about.html' | prepend: site.baseurl }}">About</a>
+      <a href="{{ '/en/how-we-work.html' | prepend: site.baseurl }}">How we work</a>
+      <a href="{{ '/' | prepend: site.baseurl }}" hreflang="pt-BR" lang="pt-BR">Português</a>
+      {% else %}
       <a href="{{ '/' | prepend: site.baseurl }}">Início</a>
       <a href="{{ '/todos-os-posts.html' | prepend: site.baseurl }}">Posts</a>
       <a href="{{ '/p/sobre.html' | prepend: site.baseurl }}">Sobre</a>
       <a href="{{ '/p/contato.html' | prepend: site.baseurl }}">Contato</a>
+      {% if _en_count > 0 %}<a href="{{ '/en/' | prepend: site.baseurl }}" hreflang="en" lang="en">English</a>{% endif %}
+      {% endif %}
     </nav>
 
     <!-- Mobile hamburger -->
-    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-nav">
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="{% if _is_en %}Open menu{% else %}Abrir menu{% endif %}" aria-expanded="false" aria-controls="mobile-nav">
       <span class="hamburger-bar"></span>
       <span class="hamburger-bar"></span>
       <span class="hamburger-bar"></span>
     </button>
   </div>
 
+  {% unless _is_en %}
   <!-- ── Mobile search bar (always visible on mobile) ── -->
   <div class="mobile-search-bar">
     <div class="site-search" id="mobile-search">
@@ -40,14 +54,24 @@
       <div class="search-results" role="listbox" aria-label="Resultados da busca"></div>
     </div>
   </div>
+  {% endunless %}
 
   <!-- ── Mobile dropdown nav ────────────────────── -->
   <nav class="mobile-nav" id="mobile-nav" aria-hidden="true">
+    {% if _is_en %}
+    <a href="{{ '/en/' | prepend: site.baseurl }}">Home</a>
+    <a href="{{ '/en/about.html' | prepend: site.baseurl }}">About</a>
+    <a href="{{ '/en/how-we-work.html' | prepend: site.baseurl }}">How we work</a>
+    <a href="{{ '/en/privacy.html' | prepend: site.baseurl }}">Privacy Policy</a>
+    <a href="{{ '/' | prepend: site.baseurl }}" hreflang="pt-BR" lang="pt-BR">Português</a>
+    {% else %}
     <a href="{{ '/' | prepend: site.baseurl }}">Início</a>
     <a href="{{ '/todos-os-posts.html' | prepend: site.baseurl }}">Todos os Posts</a>
     <a href="{{ '/p/sobre.html' | prepend: site.baseurl }}">Sobre</a>
     <a href="{{ '/p/contato.html' | prepend: site.baseurl }}">Contato</a>
     <a href="{{ '/p/politica-de-privacidade.html' | prepend: site.baseurl }}">Política de Privacidade</a>
+    {% if _en_count > 0 %}<a href="{{ '/en/' | prepend: site.baseurl }}" hreflang="en" lang="en">English</a>{% endif %}
+    {% endif %}
   </nav>
 
 </header>

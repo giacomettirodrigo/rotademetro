@@ -15,6 +15,17 @@
       <a href="{{ '/linha-4-amarela.html' | prepend: site.baseurl }}">Linha 4 Amarela</a>
       <a href="{{ '/linha-5-lilas.html' | prepend: site.baseurl }}">Linha 5 Lilás</a>
     </nav>
+    {% if page.lang == 'en' %}
+    <nav class="footer-nav">
+      <a href="{{ '/en/' | prepend: site.baseurl }}">Home</a>
+      <a href="{{ '/en/about.html' | prepend: site.baseurl }}">About</a>
+      <a href="{{ '/en/how-we-work.html' | prepend: site.baseurl }}">How we work</a>
+      <a href="{{ '/en/privacy.html' | prepend: site.baseurl }}">Privacy Policy</a>
+      <a href="{{ '/' | prepend: site.baseurl }}" hreflang="pt-BR" lang="pt-BR">Versão em português</a>
+    </nav>
+    <p class="footer-copy">© {{ site.time | date: "%Y" }} {{ site.title }} · São Paulo, Brazil</p>
+    {% else %}
+    {% assign _en_count_f = site.posts | where: "lang", "en" | size %}
     <nav class="footer-nav">
       <a href="{{ '/' | prepend: site.baseurl }}">Início</a>
       <a href="{{ '/todos-os-posts.html' | prepend: site.baseurl }}">Todos os Posts</a>
@@ -23,7 +34,9 @@
       <a href="{{ '/p/como-fazemos.html' | prepend: site.baseurl }}">Como fazemos</a>
       <a href="{{ '/p/busca-por-estacao.html' | prepend: site.baseurl }}">Busca por Estação</a>
       <a href="{{ '/p/politica-de-privacidade.html' | prepend: site.baseurl }}">Política de Privacidade</a>
+      {% if _en_count_f > 0 %}<a href="{{ '/en/' | prepend: site.baseurl }}" hreflang="en" lang="en">English</a>{% endif %}
     </nav>
     <p class="footer-copy">© {{ site.time | date: "%Y" }} {{ site.title }} · São Paulo, Brasil</p>
+    {% endif %}
   </div>
 </footer>

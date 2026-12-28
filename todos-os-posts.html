@@ -13,7 +13,7 @@ redirect_from:
 
 <div class="page-content" style="max-width:960px; padding:32px 20px 56px;">
   <h1 style="font-size:1.7rem; color:var(--dark); margin-bottom:6px;">Todos os Posts</h1>
-  <p style="font-family:Arial,sans-serif; font-size:0.9rem; color:var(--muted); margin-bottom:32px;">{{ site.posts | size }} roteiros publicados — encontre o que fazer saindo de cada estação de metrô em São Paulo.</p>
+  <p style="font-family:Arial,sans-serif; font-size:0.9rem; color:var(--muted); margin-bottom:32px;">{% assign pt_posts = site.posts | where_exp: "p", "p.lang != 'en'" %}{{ pt_posts | size }} roteiros publicados — encontre o que fazer saindo de cada estação de metrô em São Paulo.</p>
 
   {% assign lines  = "Linha 1 Azul|Linha 2 Verde|Linha 3 Vermelha|Linha 4 Amarela|Linha 5 Lilás" | split: "|" %}
   {% assign colors = "#1D70B8|#007A3D|#CC1020|#FFB800|#9B59B6" | split: "|" %}
@@ -57,7 +57,7 @@ redirect_from:
   {% endfor %}
 
   {% assign has_others = false %}
-  {% for post in site.posts %}
+  {% for post in pt_posts %}
     {% unless all_lined contains post.url %}
       {% assign has_others = true %}
     {% endunless %}
@@ -70,7 +70,7 @@ redirect_from:
       Outros Roteiros
     </h2>
     <ul class="archive-list">
-      {% for post in site.posts %}
+      {% for post in pt_posts %}
         {% unless all_lined contains post.url %}
         <li class="archive-item">
           <a href="{{ post.url | prepend: site.baseurl }}" class="archive-link">{{ post.title }}</a>
