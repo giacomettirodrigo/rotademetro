@@ -40,8 +40,8 @@ sitemap:
     - /p/contato.html
 
 # SEO tag defaults
-twitter:
-  card: summary_large_image
+# (bloco "twitter:" removido: sem @usuario ele gerava twitter:site "@" e twitter:creator "@Rodrigo",
+#  que é o perfil de outra pessoa. O twitter:card já é definido em _includes/head.html.)
 
 social:
   name: Rota de Metrô
